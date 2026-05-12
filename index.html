@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>OCR Computer Science H446 — Mark Scheme Answer Bank</title>
+  <script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+  <script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body { background: #0b0f18; color: #e2e8f0; font-family: Georgia, 'Times New Roman', serif; }
+    #root { min-height: 100vh; }
+    ::-webkit-scrollbar { height: 4px; width: 4px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 2px; }
+    button { outline: none; }
+    table { border-collapse: collapse; }
+    pre { white-space: pre-wrap; word-break: break-all; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script>
+    const { useState } = React;
+"use strict";
+
+function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
+function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
+function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
+var topics = [{
+  id: "tips",
+  label: "Exam Technique",
+  emoji: "🎯",
+  color: "#facc15",
+  dark: "#1a1000"
+}, {
+  id: "cpu",
+  label: "CPU & Architecture",
+  emoji: "⚙",
+  color: "#60a5fa",
+  dark: "#071526"
+}, {
+  id: "data",
+  label: "Data Representation",
+  emoji: "💻",
+  color: "#4ade80",
+  dark: "#022c16"
+}, {
+  id: "net",
+  label: "Networks & Internet",
+  emoji: "🌐",
+  color: "#f472b6",
+  dark: "#1c0510"
+}, {
+  id: "ds",
+  label: "Data Structures",
+  emoji: "🌲",
+  color: "#c084fc",
+  dark: "#150a2a"
+}, {
+  id: "algo",
+  label: "Algorithms & Complexity",
+  emoji: "⏱",
+  color: "#fb923c",
+  dark: "#1c0800"
+}, {
+  id: "prog",
+  label: "Programming Concepts",
+  emoji: "📝",
+  color: "#34d399",
+  dark: "#022018"
+}, {
+  id: "oop",
+  label: "Object-Oriented Programming",
+  emoji: "🧩",
+  color: "#67e8f9",
+  dark: "#031418"
+}, {
+  id: "theory",
+  label: "Theory of Computation",
+  emoji: "∑",
+  color: "#fbbf24",
+  dark: "#1a1200"
+}, {
+  id: "os",
+  label: "Operating Systems",
+  emoji: "🖥",
+  color: "#a78bfa",
+  dark: "#13082a"
+}, {
+  id: "db",
+  label: "Databases & SQL",
+  emoji: "🗄",
+  color: "#86efac",
+  dark: "#022c14"
+}, {
+  id: "legal",
+  label: "Legal, Ethical & Social",
+  emoji: "⚖",
+  color: "#f87171",
+  dark: "#1c0303"
+}];
+function hexRgb(h) {
+  var r = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(h);
+  return r ? "".concat(parseInt(r[1], 16), ",").concat(parseInt(r[2], 16), ",").concat(parseInt(r[3], 16)) : "200,200,200";
+}
+var SH = function SH(_ref) {
+  var t = _ref.t,
+    c = _ref.c;
+  return /*#__PURE__*/React.createElement("h3", {
+    style: {
+      color: c,
+      fontFamily: "Georgia,serif",
+      fontSize: "1.03em",
+      fontWeight: 700,
+      margin: "22px 0 10px",
+      paddingBottom: 5,
+      borderBottom: "1px solid rgba(255,255,255,0.08)"
+    }
+  }, t);
+};
+var IB = function IB(_ref2) {
+  var c = _ref2.c,
+    children = _ref2.children;
+  return /*#__PURE__*/React.createElement("div", {
+    style: {
+      background: "rgba(".concat(hexRgb(c), ",0.06)"),
+      border: "1px solid rgba(".concat(hexRgb(c), ",0.28)"),
+      borderRadius: 8,
+      padding: "10px 14px",
+      marginBottom: 12,
+      fontSize: "0.85em",
+      lineHeight: 1.7,
+      color: "rgba(".concat(hexRgb(c), ",1)")
+    }
+  }, children);
+};
+var MSQ = function MSQ(_ref3) {
+  var year = _ref3.year,
+    paper = _ref3.paper,
+    q = _ref3.q,
+    marks = _ref3.marks,
+    points = _ref3.points,
+    accept = _ref3.accept,
+    reject = _ref3.reject,
+    tip = _ref3.tip,
+    c = _ref3.c,
+    context = _ref3.context,
+    code = _ref3.code;
+  return /*#__PURE__*/React.createElement("div", {
+    style: {
+      background: "rgba(255,255,255,0.03)",
+      border: "1px solid rgba(255,255,255,0.07)",
+      borderLeft: "3px solid ".concat(c),
+      borderRadius: 8,
+      padding: "14px 16px",
+      marginBottom: 16
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      gap: 8,
+      alignItems: "center",
+      flexWrap: "wrap",
+      marginBottom: 8
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      background: "rgba(".concat(hexRgb(c), ",0.15)"),
+      color: c,
+      padding: "2px 8px",
+      borderRadius: 4,
+      fontSize: "0.7em",
+      fontWeight: 700
+    }
+  }, year, " ", paper), /*#__PURE__*/React.createElement("span", {
+    style: {
+      background: "rgba(255,255,255,0.07)",
+      color: "#94a3b8",
+      padding: "2px 8px",
+      borderRadius: 4,
+      fontSize: "0.7em"
+    }
+  }, marks)), context && /*#__PURE__*/React.createElement("div", {
+    style: {
+      color: "#64748b",
+      fontSize: "0.78em",
+      marginBottom: 6,
+      fontStyle: "italic"
+    }
+  }, context), /*#__PURE__*/React.createElement("div", {
+    style: {
+      color: "#e2e8f0",
+      fontWeight: 600,
+      fontSize: "0.88em",
+      marginBottom: 10,
+      lineHeight: 1.5
+    }
+  }, q), code && /*#__PURE__*/React.createElement("pre", {
+    style: {
+      background: "rgba(255,255,255,0.05)",
+      borderRadius: 6,
+      padding: "10px 14px",
+      fontSize: "0.78em",
+      color: "#86efac",
+      fontFamily: "'Courier New',monospace",
+      overflowX: "auto",
+      marginBottom: 10,
+      lineHeight: 1.6
+    }
+  }, code), /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginBottom: 8
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      color: c,
+      fontWeight: 700,
+      fontSize: "0.75em",
+      marginBottom: 5
+    }
+  }, "\u2713 MARK SCHEME POINTS"), points.map(function (p, i) {
+    return /*#__PURE__*/React.createElement("div", {
+      key: i,
+      style: {
+        display: "flex",
+        gap: 8,
+        marginBottom: 5,
+        alignItems: "flex-start"
+      }
+    }, /*#__PURE__*/React.createElement("span", {
+      style: {
+        background: "rgba(".concat(hexRgb(c), ",0.18)"),
+        color: c,
+        minWidth: 20,
+        height: 20,
+        borderRadius: "50%",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        fontSize: "0.7em",
+        fontWeight: 700,
+        flexShrink: 0,
+        marginTop: 1
+      }
+    }, i + 1), /*#__PURE__*/React.createElement("span", {
+      style: {
+        color: "#cbd5e1",
+        fontSize: "0.82em",
+        lineHeight: 1.6
+      }
+    }, p));
+  })), accept && /*#__PURE__*/React.createElement("div", {
+    style: {
+      background: "rgba(74,222,128,0.06)",
+      border: "1px solid rgba(74,222,128,0.15)",
+      borderRadius: 6,
+      padding: "7px 10px",
+      marginBottom: 7,
+      fontSize: "0.79em"
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: "#4ade80",
+      fontWeight: 700
+    }
+  }, "\u2713 OCR ACCEPTS: "), /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: "#86efac"
+    }
+  }, accept)), reject && /*#__PURE__*/React.createElement("div", {
+    style: {
+      background: "rgba(248,113,113,0.06)",
+      border: "1px solid rgba(248,113,113,0.15)",
+      borderRadius: 6,
+      padding: "7px 10px",
+      marginBottom: 7,
+      fontSize: "0.79em"
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: "#f87171",
+      fontWeight: 700
+    }
+  }, "\u2717 DO NOT WRITE: "), /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: "#fca5a5"
+    }
+  }, reject)), tip && /*#__PURE__*/React.createElement("div", {
+    style: {
+      background: "rgba(251,191,36,0.06)",
+      border: "1px solid rgba(251,191,36,0.15)",
+      borderRadius: 6,
+      padding: "7px 10px",
+      fontSize: "0.79em"
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: "#fbbf24",
+      fontWeight: 700
+    }
+  }, "\uD83D\uDCA1 EXAM TIP: "), /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: "#fde68a"
+    }
+  }, tip)));
+};
+var MustList = function MustList(_ref4) {
+  var items = _ref4.items,
+    c = _ref4.c;
+  return /*#__PURE__*/React.createElement("div", {
+    style: {
+      background: "rgba(255,255,255,0.03)",
+      border: "1px solid rgba(".concat(hexRgb(c), ",0.2)"),
+      borderRadius: 8,
+      padding: "12px 16px",
+      marginBottom: 14
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      color: c,
+      fontWeight: 700,
+      fontSize: "0.8em",
+      marginBottom: 8
+    }
+  }, "\u2B50 MUST-INCLUDE POINTS"), items.map(function (item, i) {
+    return /*#__PURE__*/React.createElement("div", {
+      key: i,
+      style: {
+        display: "flex",
+        gap: 8,
+        marginBottom: 6,
+        alignItems: "flex-start"
+      }
+    }, /*#__PURE__*/React.createElement("span", {
+      style: {
+        color: c,
+        fontWeight: 700,
+        fontSize: "0.85em",
+        flexShrink: 0
+      }
+    }, "\u2192"), /*#__PURE__*/React.createElement("span", {
+      style: {
+        color: "#cbd5e1",
+        fontSize: "0.82em",
+        lineHeight: 1.6
+      }
+    }, item));
+  }));
+};
+var DontList = function DontList(_ref5) {
+  var items = _ref5.items,
+    c = _ref5.c;
+  return /*#__PURE__*/React.createElement("div", {
+    style: {
+      background: "rgba(248,113,113,0.05)",
+      border: "1px solid rgba(248,113,113,0.18)",
+      borderRadius: 8,
+      padding: "12px 16px",
+      marginBottom: 14
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      color: "#f87171",
+      fontWeight: 700,
+      fontSize: "0.8em",
+      marginBottom: 8
+    }
+  }, "\u2717 OCR MARK SCHEMES REJECT / PENALISE THESE"), items.map(function (item, i) {
+    return /*#__PURE__*/React.createElement("div", {
+      key: i,
+      style: {
+        display: "flex",
+        gap: 8,
+        marginBottom: 6,
+        alignItems: "flex-start"
+      }
+    }, /*#__PURE__*/React.createElement("span", {
+      style: {
+        color: "#f87171",
+        fontWeight: 700,
+        fontSize: "0.9em",
+        flexShrink: 0
+      }
+    }, "\u2717"), /*#__PURE__*/React.createElement("span", {
+      style: {
+        color: "#fca5a5",
+        fontSize: "0.82em",
+        lineHeight: 1.6
+      }
+    }, item));
+  }));
+};
+var TipCard = function TipCard(_ref6) {
+  var title = _ref6.title,
+    content = _ref6.content,
+    c = _ref6.c;
+  return /*#__PURE__*/React.createElement("div", {
+    style: {
+      background: "rgba(255,255,255,0.03)",
+      border: "1px solid rgba(".concat(hexRgb(c), ",0.2)"),
+      borderRadius: 8,
+      padding: "14px 16px",
+      marginBottom: 14
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      color: c,
+      fontWeight: 700,
+      fontSize: "0.9em",
+      marginBottom: 8
+    }
+  }, title), /*#__PURE__*/React.createElement("div", {
+    style: {
+      color: "#cbd5e1",
+      fontSize: "0.83em",
+      lineHeight: 1.7
+    }
+  }, content));
+};
+var Table = function Table(_ref7) {
+  var headers = _ref7.headers,
+    rows = _ref7.rows,
+    c = _ref7.c;
+  return /*#__PURE__*/React.createElement("div", {
+    style: {
+      overflowX: "auto",
+      marginBottom: 14
+    }
+  }, /*#__PURE__*/React.createElement("table", {
+    style: {
+      width: "100%",
+      borderCollapse: "collapse",
+      fontSize: "0.8em",
+      color: "#cbd5e1"
+    }
+  }, /*#__PURE__*/React.createElement("thead", null, /*#__PURE__*/React.createElement("tr", {
+    style: {
+      borderBottom: "1px solid rgba(255,255,255,0.15)"
+    }
+  }, headers.map(function (h) {
+    return /*#__PURE__*/React.createElement("th", {
+      key: h,
+      style: {
+        padding: "6px 10px",
+        textAlign: "left",
+        color: c
+      }
+    }, h);
+  }))), /*#__PURE__*/React.createElement("tbody", null, rows.map(function (row, i) {
+    return /*#__PURE__*/React.createElement("tr", {
+      key: i,
+      style: {
+        borderBottom: "1px solid rgba(255,255,255,0.06)"
+      }
+    }, row.map(function (cell, j) {
+      return /*#__PURE__*/React.createElement("td", {
+        key: j,
+        style: {
+          padding: "6px 10px",
+          fontFamily: j === 0 ? "monospace" : "inherit"
+        }
+      }, cell);
+    }));
+  }))));
+};
+var content = {
+  tips: function tips(c) {
+    return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(IB, {
+      c: c
+    }, /*#__PURE__*/React.createElement("b", null, "This section compiles patterns from OCR Computer Science H446/01 and H446/02 mark schemes 2018\u20132023."), " Every rule here comes directly from official OCR mark schemes and examiner instructions."), /*#__PURE__*/React.createElement(SH, {
+      t: "How OCR Computer Science Marking Works",
+      c: c
+    }), /*#__PURE__*/React.createElement(TipCard, {
+      c: c,
+      title: "The Contradiction Rule",
+      content: "OCR mark schemes state: 'When a candidate provides contradictory responses, then no mark should be awarded, even if one of the answers is correct.' This means: if you write 'Binary search requires the array to be sorted AND unsorted', you get 0 even though one part is right. Only write what you are certain about."
+    }), /*#__PURE__*/React.createElement(TipCard, {
+      c: c,
+      title: "Short Answer Questions \u2014 Only First N Answers Marked",
+      content: "'Where candidates are required to provide a set number of short answer responses then only the set number of responses should be marked... from left to right on each line.' If you write 4 answers for a 2-mark question, only the FIRST 2 are marked. Don't hedge by writing extra answers \u2014 it can only hurt you, never help."
+    }), /*#__PURE__*/React.createElement(TipCard, {
+      c: c,
+      title: "Underlined vs Bold Words in Mark Scheme",
+      content: "In OCR mark schemes: UNDERLINED words must appear EXACTLY in the answer to award that mark. BOLD words mean the CONCEPT must be present but can be expressed in multiple ways. When a mark point is separated by '...' from the next, the second cannot be awarded without the first."
+    }), /*#__PURE__*/React.createElement(TipCard, {
+      c: c,
+      title: "Pseudocode vs Real Code",
+      content: "OCR accepts both pseudocode AND working code in a named programming language. However: identifiers must be consistent (cannot use 'counter' in one line and 'cnt' in another without explanation). Excessive spaces in identifier names are penalised (e.g. 'ascii Value' instead of 'asciiValue')."
+    }), /*#__PURE__*/React.createElement(TipCard, {
+      c: c,
+      title: "9-Mark Extended Questions (QER)",
+      content: "9-mark questions are marked by levels (Band 1\u20133). Band 3 (7\u20139): thorough knowledge, directly applied to context, well-developed reasoning. Band 2 (4\u20136): reasonable knowledge, generally correct, some missed opportunities. Band 1 (1\u20133): basic, inaccurate, limited application. Must cover AO1 (knowledge), AO2 (application), and AO3 (evaluation) elements for Band 3."
+    }), /*#__PURE__*/React.createElement(SH, {
+      t: "OCR-Specific Language Traps",
+      c: c
+    }), /*#__PURE__*/React.createElement(DontList, {
+      c: c,
+      items: ["'Faster' alone without saying WHAT or WHY it is faster — mark scheme says 'Do not accept faster on its own without clarification'", "Brand names for software types — 'Microsoft Excel' → should say 'spreadsheet application'. Mark: accept brand name ONLY if description is also given", "'Runs on an embedded system' as an expansion of what an embedded OS is — OCR mark scheme explicitly flags this as 'NE' (not enough)", "IPv4 and IPv6 counted as two different protocols — OCR says 'if mentioned one protocol with 2 versions, only 1 mark'", "Writing full protocol name with any word wrong — 'Hyper Transfer Protocol' for HTTP gets 0 marks", "Stack uses 'two pointers' (that's a queue) — stack uses ONE pointer (head/top only)", "Not distinguishing between parallel and concurrent — parallel = SAME TIME on different cores; concurrent = OVERLAPPING but not necessarily same instant", "'More memory' as an advantage of RISC without qualification — must say 'programs require more memory/RAM as instructions take more lines'"]
+    }), /*#__PURE__*/React.createElement(SH, {
+      t: "Big O Complexity \u2014 What You MUST Say",
+      c: c
+    }), /*#__PURE__*/React.createElement("div", {
+      style: {
+        background: "rgba(251,191,36,0.08)",
+        border: "1px solid rgba(251,191,36,0.25)",
+        borderRadius: 8,
+        padding: "14px 16px",
+        marginBottom: 14
+      }
+    }, /*#__PURE__*/React.createElement("div", {
+      style: {
+        color: "#facc15",
+        fontWeight: 700,
+        fontSize: "0.85em",
+        marginBottom: 10
+      }
+    }, "Big O definition that gets marks: \"Big O measures how the number of steps AND memory usage change as the amount of data being processed increases\""), /*#__PURE__*/React.createElement("div", {
+      style: {
+        overflowX: "auto"
+      }
+    }, /*#__PURE__*/React.createElement("table", {
+      style: {
+        width: "100%",
+        borderCollapse: "collapse",
+        fontSize: "0.82em",
+        color: "#cbd5e1"
+      }
+    }, /*#__PURE__*/React.createElement("thead", null, /*#__PURE__*/React.createElement("tr", {
+      style: {
+        borderBottom: "1px solid rgba(255,255,255,0.15)"
+      }
+    }, ["Notation", "Name", "Description", "Example"].map(function (h) {
+      return /*#__PURE__*/React.createElement("th", {
+        key: h,
+        style: {
+          padding: "6px 10px",
+          textAlign: "left",
+          color: "#facc15"
+        }
+      }, h);
+    }))), /*#__PURE__*/React.createElement("tbody", null, [["O(1)", "Constant", "Does not change with data size", "Array access by index"], ["O(log n)", "Logarithmic", "Rate of increase gets SMALLER as data grows", "Binary search"], ["O(n)", "Linear", "Grows in proportion to data amount", "Linear search"], ["O(n log n)", "Linearithmic", "Faster than n² for large sets", "Merge sort"], ["O(n²)", "Quadratic", "Rate of increase is n²", "Bubble sort (worst case)"], ["O(2ⁿ)", "Exponential", "Grows at rate 2ⁿ — rapidly unmanageable", "Travelling salesman (brute force)"]].map(function (r, i) {
+      return /*#__PURE__*/React.createElement("tr", {
+        key: i,
+        style: {
+          borderBottom: "1px solid rgba(255,255,255,0.06)"
+        }
+      }, r.map(function (cell, j) {
+        return /*#__PURE__*/React.createElement("td", {
+          key: j,
+          style: {
+            padding: "6px 10px",
+            fontFamily: j === 0 ? "monospace" : "inherit"
+          }
+        }, cell);
+      }));
+    }))))));
+  },
+  cpu: function cpu(c) {
+    return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(IB, {
+      c: c
+    }, /*#__PURE__*/React.createElement("b", null, "CPU Architecture:"), " Von Neumann model, Harvard architecture, registers, FDE cycle, pipelining, CISC vs RISC, interrupts. Paper 1 Section A. 9-mark extended questions on CISC vs RISC and memory management appear every year."), /*#__PURE__*/React.createElement(SH, {
+      t: "Von Neumann Architecture \u2014 What Must Be Included",
+      c: c
+    }), /*#__PURE__*/React.createElement(MSQ, {
+      year: "2022 P1",
+      paper: "Q1(a)(i)",
+      marks: "2 marks",
+      c: c,
+      q: "State TWO features of the Von Neumann architecture.",
+      points: ["Both data and instructions share the same memory / stored in same format", "A single set of buses / same bus for instructions and data (connecting CPU to memory and I/O)", "Has a control unit AND ALU (both needed for this mark point)", "Works sequentially through instructions / follows fetch-execute cycle", "Special registers within CPU (PC, MAR, MDR, CIR, accumulator)"],
+      accept: "'Stored program concept' as key feature; 'single bus architecture'",
+      reject: "Nothing \u2014 just ensure 2 distinct features are given",
+      tip: "Von Neumann vs Harvard: Von Neumann has SINGLE shared memory for data AND instructions (bottleneck = von Neumann bottleneck). Harvard has SEPARATE memory for data and instructions with separate buses \u2014 allows simultaneous access, used in embedded/DSP systems."
+    }), /*#__PURE__*/React.createElement(SH, {
+      t: "Registers \u2014 Purpose of Each (2022 P1 Q1d)",
+      c: c
+    }), /*#__PURE__*/React.createElement(Table, {
+      c: c,
+      headers: ["Register", "Full name", "Purpose"],
+      rows: [["PC", "Program Counter", "Holds address of NEXT instruction to be fetched; incremented each cycle; changed by branch instructions"], ["MAR", "Memory Address Register", "Holds the address in memory being read from/written to"], ["MDR/MBR", "Memory Data Register", "Holds data that has been read from or is to be written to memory"], ["CIR", "Current Instruction Register", "Holds the instruction currently being decoded/executed"], ["ACC", "Accumulator", "Holds results of ALU calculations; holds I/O data"]]
+    }), /*#__PURE__*/React.createElement(MSQ, {
+      year: "2022 P1",
+      paper: "Q1(d)(i-ii)",
+      marks: "2+2 marks",
+      c: c,
+      q: "State TWO roles of the accumulator. State TWO roles of the Program Counter.",
+      points: ["ACC: (1) Holds all input/output; (2) Holds results of calculations from the ALU; (3) Checked for conditional branching (e.g. BRZ); (4) Stores data from MDR/RAM", "PC: (1) Holds the address/location of the NEXT instruction to be fetched; (2) Contents copied to MAR at start of FDE; (3) Incremented by 1 on every cycle; (4) Can be changed by branch/jump instructions"],
+      tip: "PC is 'next instruction' NOT 'current instruction' \u2014 CIR holds the current instruction. PC is incremented BEFORE decode stage so it already points to the next instruction while the current one executes."
+    }), /*#__PURE__*/React.createElement(SH, {
+      t: "Pipelining \u2014 Exact Description (2022 P1 Q1c)",
+      c: c
+    }), /*#__PURE__*/React.createElement(MSQ, {
+      year: "2022 P1",
+      paper: "Q1(c)(iii)",
+      marks: "3 marks",
+      c: c,
+      q: "Explain how pipelining improves CPU performance.",
+      points: ["One instruction can be FETCHED while another is being DECODED and another is being EXECUTED simultaneously", "The output of one process/instruction is the input to the next", "Concurrent processing of multiple instructions / completing multiple FDE cycles at the same time → more instructions per second"],
+      accept: "Any 2 of the 3 FDE stages mentioned for mark 1 and mark 2",
+      reject: "'Do not award if explaining multiple cores working on different parts of FDE cycle' \u2014 pipelining is ONE core doing multiple stages simultaneously",
+      tip: "Pipelining benefit: 'More instructions can be carried out in a set amount of time / less time to execute the same number of instructions.' Hazards: data hazard (instruction needs result from previous), control hazard (branch instruction), structural hazard (resource conflict)."
+    }), /*#__PURE__*/React.createElement(SH, {
+      t: "CISC vs RISC \u2014 The 9/12-Mark Question (2022 P1 Q1e)",
+      c: c
+    }), /*#__PURE__*/React.createElement(MSQ, {
+      year: "2022 P1",
+      paper: "Q1(e)",
+      marks: "12 marks (Band 3)",
+      c: c,
+      q: "Discuss whether a mobile device should use a CISC or RISC processor.",
+      context: "Must cover AO1 (knowledge of both), AO2 (application to mobile context), AO3 (evaluation/recommendation)",
+      points: ["AO1 — CISC: complex instruction set; many varied instructions; multiple-cycle instructions; more transistors; compilers simpler", "AO1 — RISC: reduced instruction set; simple instructions (1 cycle each); fewer transistors; compilers more complex; uses pipelining efficiently", "AO2 — CISC for mobile: compatible with existing desktop software; no need to rewrite apps; BUT: more power hungry, larger/heavier battery needed, more heat generated", "AO2 — RISC for mobile: power-efficient (fewer transistors, simpler circuits); smaller battery/longer battery life; less heat; RISC requires software written specifically for it; programs take more RAM", "AO3 — Conclusion: RISC is generally better for mobile (ARM processors are RISC-based) due to battery life and heat constraints; software compatibility can be addressed with emulators/translators"],
+      accept: "Reference to ARM as RISC-based; 'emulation' to solve compatibility issues",
+      reject: "'RISC is always faster' (not necessarily \u2014 CISC can execute complex tasks in fewer instructions)",
+      tip: "Structure for 9/12-mark questions: (1) Define both terms clearly. (2) Apply to the specific context given (don't discuss generically). (3) Evaluate \u2014 give a justified conclusion with trade-offs acknowledged. Band 3 requires ALL THREE of these elements."
+    }), /*#__PURE__*/React.createElement(SH, {
+      t: "Interrupt Handling \u2014 The Full Sequence",
+      c: c
+    }), /*#__PURE__*/React.createElement(MSQ, {
+      year: "2023 P1",
+      paper: "Q1(f)",
+      marks: "3 marks",
+      c: c,
+      q: "Describe how the CPU handles an interrupt.",
+      points: ["Interrupt checked for at START/END of each fetch-execute cycle (after current instruction completes)", "If interrupt priority is LOWER/EQUAL to current process → current process continues; interrupt ignored/queued", "If higher priority: contents of registers (PC, ACC etc.) copied to STACK to preserve current state", "Program Counter changed to point to Interrupt Service Routine (ISR) → ISR executes", "After ISR complete: previous register values RESTORED from stack; flag reset; original program resumes", "If ANOTHER higher-priority interrupt arrives during ISR → added to stack; new ISR deals with it first"],
+      accept: "'Flags set to determine if interrupts enabled/disabled'; 'context switch' language",
+      tip: "The stack is essential for interrupt handling \u2014 it stores the CPU's current state so execution can resume after the ISR. This is why interrupts use a LIFO (Last In First Out) stack \u2014 the most recently interrupted task resumes first."
+    }));
+  },
+  data: function data(c) {
+    return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(IB, {
+      c: c
+    }, /*#__PURE__*/React.createElement("b", null, "Data Representation:"), " Binary, hexadecimal, two's complement, floating point, character encoding, images, sound. Conversions and floating point appear in EVERY Paper 1."), /*#__PURE__*/React.createElement(SH, {
+      t: "Number Conversion Reference",
+      c: c
+    }), /*#__PURE__*/React.createElement("div", {
+      style: {
+        background: "rgba(255,255,255,0.04)",
+        borderRadius: 8,
+        padding: "14px 16px",
+        marginBottom: 14,
+        fontSize: "0.82em",
+        color: "#e2e8f0",
+        lineHeight: 2
+      }
+    }, /*#__PURE__*/React.createElement("div", {
+      style: {
+        color: c,
+        fontWeight: 700,
+        marginBottom: 6
+      }
+    }, "Denary \u2192 Binary: repeated division by 2, write remainders bottom-up"), /*#__PURE__*/React.createElement("div", {
+      style: {
+        color: c,
+        fontWeight: 700,
+        marginBottom: 6
+      }
+    }, "Binary \u2192 Hex: group into nibbles (4 bits) from right, convert each. 0\u21920, ..., 9\u21929, 10\u2192A, 11\u2192B, 12\u2192C, 13\u2192D, 14\u2192E, 15\u2192F"), /*#__PURE__*/React.createElement("div", {
+      style: {
+        color: c,
+        fontWeight: 700,
+        marginBottom: 6
+      }
+    }, "Two's complement: to negate a number: invert all bits, then add 1"), /*#__PURE__*/React.createElement("div", {
+      style: {
+        color: c,
+        fontWeight: 700,
+        marginBottom: 6
+      }
+    }, "Two's complement range for n bits: \u22122^(n\u22121) to +2^(n\u22121) \u2212 1"), /*#__PURE__*/React.createElement("div", {
+      style: {
+        color: "#94a3b8",
+        fontSize: "0.9em"
+      }
+    }, "Example 8-bit: range is \u2212128 to +127. MSB = sign bit (1 = negative)")), /*#__PURE__*/React.createElement(SH, {
+      t: "Two's Complement \u2014 Why It's Used (2023 P1 Q3b)",
+      c: c
+    }), /*#__PURE__*/React.createElement(MSQ, {
+      year: "2023 P1",
+      paper: "Q3(b)(iii)",
+      marks: "1 mark",
+      c: c,
+      q: "Give ONE advantage of using two's complement over sign and magnitude.",
+      points: ["Calculations are more easily performed on two's complement (addition and subtraction use only an adder)", "No additional hardware required — same circuit adds both positive and negative numbers", "Two's complement has only ONE representation for 0 (sign and magnitude has +0 and −0)", "Allows a slightly larger range (sign-magnitude has two representations of zero, wasting one)"],
+      accept: "'Simpler arithmetic'; 'only one representation of zero'; 'same adder circuit works for all numbers'",
+      reject: "The REVERSE (describing advantages of sign-magnitude)",
+      tip: "These advantages come up every year. The key selling point of two's complement: subtraction can be done by adding the two's complement \u2014 no subtraction circuit needed. Sign-and-magnitude requires separate hardware for addition and subtraction."
+    }), /*#__PURE__*/React.createElement(SH, {
+      t: "Floating Point Representation (2022 P1 Q3c, 2023 P1 Q3c)",
+      c: c
+    }), /*#__PURE__*/React.createElement(MSQ, {
+      year: "2022 P1 & 2023 P1",
+      paper: "Q3(b)/Q3(c)",
+      marks: "3-4 marks",
+      c: c,
+      q: "Represent \u221215.75 in 8-bit mantissa, 4-bit exponent floating point (normalised).",
+      points: ["−15.75 in binary (fixed point): 10000.01 (= −16 + 0.25 = −15.75 in two's complement approach... actually −15.75 = 1111111.1 − ...  value in two's complement fixed point is 10000.01)", "Normalise: move binary point until mantissa starts with 10 (negative normalised form). −15.75 = 1.000001 × 2⁴", "Mantissa (8 bits): 1000 0010 (first bit = 1 for negative, then mantissa bits)", "Exponent (4 bits): 0100 (= +4 in two's complement)"],
+      accept: "Alternative working showing binary point movement; correct mantissa AND exponent = full marks",
+      reject: "Mantissa not 8 bits; exponent not 4 bits (must match question requirements)",
+      tip: "Normalised floating point: for positive numbers, normalised mantissa starts with '01'. For negative numbers, starts with '10'. This gives maximum precision. The exponent shows how many places the binary point was moved (positive = moved right)."
+    }), /*#__PURE__*/React.createElement(MSQ, {
+      year: "2022 P1",
+      paper: "Q3(b)",
+      marks: "4 marks",
+      c: c,
+      q: "State what is represented by the 12-bit floating point number: 1101 1110  1110",
+      points: ["Exponent (last 4 bits): 1110 = −2 in two's complement (binary point moved 2 places LEFT)", "Mantissa (first 8 bits): 1101 1110 (negative because MSB = 1)", "Normalised form: 1.10111 × 2⁻² = 0.01101 11...", "Value: −0.1875 (or equivalent fraction, e.g. −3/16)"],
+      accept: "'Correct working of alternative method'; correct answer with valid working = full marks",
+      tip: "When decoding: split mantissa and exponent first. Check sign of both. For negative mantissa: find two's complement to determine magnitude. Multiply by 2^(exponent value) by shifting binary point."
+    }), /*#__PURE__*/React.createElement(SH, {
+      t: "Why Floating Point Cannot Represent All Values Exactly",
+      c: c
+    }), /*#__PURE__*/React.createElement(MSQ, {
+      year: "2023 P1",
+      paper: "Q3(e)",
+      marks: "2 marks",
+      c: c,
+      q: "State TWO limitations of floating point representation.",
+      points: ["PRECISION/ACCURACY: limited number of mantissa bits means some values cannot be represented exactly (rounding errors)", "RANGE/SIZE/MAGNITUDE: limited exponent bits means very large or very small numbers cannot be represented"],
+      accept: "'Underflow' (number too small to represent); 'overflow' (number too large); 'loss of significant figures'",
+      tip: "The two fundamental limitations are ALWAYS: precision (mantissa bits limit accuracy) and range (exponent bits limit magnitude). More bits in mantissa \u2192 more precise. More bits in exponent \u2192 wider range. There is always a trade-off between the two within a fixed number of total bits."
+    }), /*#__PURE__*/React.createElement(SH, {
+      t: "Bitmap Images \u2014 Calculations",
+      c: c
+    }), /*#__PURE__*/React.createElement(MSQ, {
+      year: "Multi-year",
+      paper: "P1 pattern",
+      marks: "2-3 marks",
+      c: c,
+      q: "Calculate the file size of an image that is 640\xD7480 pixels with 24-bit colour depth.",
+      points: ["Number of pixels = 640 × 480 = 307,200 pixels", "Bits per pixel = 24 (colour depth)", "File size = 307,200 × 24 = 7,372,800 bits", "In bytes: 7,372,800 ÷ 8 = 921,600 bytes ≈ 900 KB"],
+      accept: "Correct calculation in bits, bytes, KB, MB with appropriate conversion",
+      tip: "File size formula: file size (bits) = image width (pixels) \xD7 image height (pixels) \xD7 colour depth (bits per pixel). Then \xF78 for bytes, \xF71024 for KB, \xF71024 again for MB. Sound: file size = sample rate (Hz) \xD7 bit depth \xD7 duration (s) \xD7 channels."
+    }));
+  },
+  net: function net(c) {
+    return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(IB, {
+      c: c
+    }, /*#__PURE__*/React.createElement("b", null, "Networks and Internet:"), " Network types, protocols, TCP/IP layers, security, encryption, packet switching. Protocol questions appear in every Paper 1."), /*#__PURE__*/React.createElement(SH, {
+      t: "Protocol Definition \u2014 Exact Language (2023 P1 Q1d(ii))",
+      c: c
+    }), /*#__PURE__*/React.createElement(MSQ, {
+      year: "2023 P1",
+      paper: "Q1(d)(ii)",
+      marks: "2 marks",
+      c: c,
+      q: "Define the term 'protocol' in the context of networking.",
+      points: ["A set of RULES / an agreement", "Used to ensure the proper/successful transfer of data BETWEEN DEVICES / governs transmission/communication between devices"],
+      accept: "'Standard'; 'agreement between devices'; 'may specify format of data / error checking'",
+      reject: "'A RULE' (singular \u2014 must be plural or 'set of rules'); 'makes devices communicate faster' (not a definition)",
+      tip: "Two parts needed: (1) what it IS (a set of rules/agreement), (2) what it DOES (governs data transfer between devices). Missing either = 1 mark. AQA/OCR 'protocol' questions always want both parts."
+    }), /*#__PURE__*/React.createElement(SH, {
+      t: "Protocols to Know \u2014 Complete List (2023 P1 Q1d(iii))",
+      c: c
+    }), /*#__PURE__*/React.createElement(Table, {
+      c: c,
+      headers: ["Protocol", "Full name", "Layer/Purpose"],
+      rows: [["HTTP", "Hypertext Transfer Protocol", "Application — web page transfer"], ["HTTPS", "HTTP Secure", "Application — encrypted web page transfer"], ["FTP", "File Transfer Protocol", "Application — file transfer"], ["SMTP", "Simple Mail Transfer Protocol", "Application — sending email"], ["POP3", "Post Office Protocol (v3)", "Application — retrieving email (deletes from server)"], ["IMAP", "Internet Message Access Protocol", "Application — retrieving email (keeps on server)"], ["TCP", "Transmission Control Protocol", "Transport — reliable, ordered delivery; connection-oriented"], ["UDP", "User Datagram Protocol", "Transport — fast, unreliable; connectionless; streaming"], ["IP", "Internet Protocol", "Network — addressing and routing packets"], ["Ethernet", "—", "Data link — wired LAN standard (MAC addresses)"], ["Wi-Fi / WPA", "Wi-Fi Protected Access", "Data link — wireless LAN security"], ["DNS", "Domain Name System", "Application — translates domain names to IP addresses"], ["DHCP", "Dynamic Host Configuration Protocol", "Application — automatically assigns IP addresses"], ["SSH", "Secure Shell", "Application — encrypted remote access/administration"], ["TLS/SSL", "Transport Layer Security", "Transport — encryption (used by HTTPS)"]]
+    }), /*#__PURE__*/React.createElement(SH, {
+      t: "TCP/IP Layers \u2014 Why Layering Is Used (2023 P1 Q1d(iv))",
+      c: c
+    }), /*#__PURE__*/React.createElement(MSQ, {
+      year: "2023 P1",
+      paper: "Q1(d)(iv)",
+      marks: "3 marks",
+      c: c,
+      q: "Give THREE reasons why a layered model is used for network protocols.",
+      points: ["To apply protocols in ORDER / one after the other (structured approach)", "Provides independence of layers — layers can be modified WITHOUT affecting other layers", "Hides/abstracts details from previous or next layers (each layer only communicates with adjacent layers)", "Each layer is well-defined and does a specific job — easier troubleshooting", "Breaks tasks into manageable units / groups similar protocols together", "Hardware/software can be manufactured to fit into ONE specific layer — promotes interoperability", "Allows standards to be developed for individual layers — ensures compatibility between different manufacturers"],
+      accept: "Any 3 distinct reasons from the list",
+      tip: "The layered model (TCP/IP or OSI) question is very common. The key principle to emphasise: ENCAPSULATION (each layer adds header/trailer) and ABSTRACTION (each layer doesn't need to know how layers above/below work). Mention specific benefits: modularity, troubleshooting, upgradability."
+    }), /*#__PURE__*/React.createElement(SH, {
+      t: "Packet Switching and Routing",
+      c: c
+    }), /*#__PURE__*/React.createElement(MSQ, {
+      year: "Multi-year",
+      paper: "P1 pattern",
+      marks: "4 marks",
+      c: c,
+      q: "Explain how packet switching works.",
+      points: ["Data is divided into PACKETS of fixed/defined size", "Each packet contains: payload (data), source IP address, destination IP address, sequence number, checksum", "Packets are routed INDEPENDENTLY — each may take a different path through the network", "Routers use routing tables to decide the best next hop for each packet", "At destination: packets reassembled in the correct order using sequence numbers", "Error checking: checksum validates packet integrity; corrupted packets are requested again (TCP)"],
+      accept: "'Datagrams' for packets; 'header contains address'; 'reassembled at destination'",
+      tip: "Packet switching advantages over circuit switching: (1) network resources shared \u2014 no reserved path; (2) if one route fails, packets take another route (resilience); (3) efficient use of bandwidth (no idle reserved channels). Disadvantages: packets can arrive out of order; variable delay (latency jitter)."
+    }));
+  },
+  ds: function ds(c) {
+    return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(IB, {
+      c: c
+    }, /*#__PURE__*/React.createElement("b", null, "Data Structures:"), " Arrays, lists, stacks, queues, linked lists, trees, graphs, hash tables. Data structure questions with code appear in both papers."), /*#__PURE__*/React.createElement(SH, {
+      t: "Stack vs Queue \u2014 Key Differences (2023 P1 Q2c(i))",
+      c: c
+    }), /*#__PURE__*/React.createElement(MSQ, {
+      year: "2023 P1",
+      paper: "Q2(c)(i)",
+      marks: "2 marks (pairs)",
+      c: c,
+      q: "State TWO differences between a stack and a queue.",
+      points: ["Stack is LIFO (Last In First Out) / FILO; Queue is FIFO (First In First Out) / LILO", "Stack uses ONE pointer (head/top); Queue uses TWO pointers (head/front AND tail/rear)", "Stack: data is PUSHED to and POPPED from the TOP; Queue: data is ENQUEUED at the back, DEQUEUED from the front"],
+      accept: "Descriptions of LIFO/FIFO behaviour as equivalent; 'circular queue' as a queue property",
+      reject: "'Stack is faster' (not necessarily); 'queue is larger' (not true)",
+      tip: "Use stack for: undo operations, function call management (call stack), expression evaluation, backtracking algorithms (DFS). Use queue for: print spooling, CPU scheduling, BFS traversal, message queues."
+    }), /*#__PURE__*/React.createElement(SH, {
+      t: "Array vs List Differences (2023 P1 Q2c(ii))",
+      c: c
+    }), /*#__PURE__*/React.createElement(MSQ, {
+      year: "2023 P1",
+      paper: "Q2(c)(ii)",
+      marks: "2 marks (pairs)",
+      c: c,
+      q: "State TWO differences between an array and a list.",
+      points: ["Array is FIXED/DEFINED size (static); list size CAN BE CHANGED (dynamic / no defined size)", "Array holds data of a SINGLE data type; list can hold data of MULTIPLE/DIFFERENT types"],
+      accept: "'Static vs dynamic'; 'homogeneous vs heterogeneous'; 'size declared at creation (array)'",
+      reject: "'Arrays are faster' (depends on implementation/operation); 'lists use more memory' (not always)",
+      tip: "Tuple (from 2023 Q2c(iii)): 'A tuple CANNOT be changed at runtime / a tuple is IMMUTABLE.' This is the defining characteristic OCR tests. A tuple is ordered (unlike a set) and allows duplicates (unlike a set), but cannot be modified after creation."
+    }), /*#__PURE__*/React.createElement(SH, {
+      t: "Trees \u2014 In-Order Traversal and Binary Search Tree",
+      c: c
+    }), /*#__PURE__*/React.createElement(MSQ, {
+      year: "2023 P2",
+      paper: "Q1(a)(v)",
+      marks: "4 marks",
+      c: c,
+      q: "Show the result of an in-order traversal of a binary tree.",
+      context: "In-order traversal: LEFT subtree \u2192 ROOT \u2192 RIGHT subtree (gives sorted order for BST)",
+      points: ["Visit left subtree first (recursively)", "Visit root node", "Visit right subtree (recursively)", "For a BST, in-order traversal gives nodes in ASCENDING sorted order"],
+      accept: "Correct traversal sequence based on the given tree structure; 'LNR' for left-node-right",
+      tip: "Three traversal methods: (1) IN-ORDER: Left\u2192Root\u2192Right \u2192 sorted output for BST. (2) PRE-ORDER: Root\u2192Left\u2192Right \u2192 used to copy/serialize a tree. (3) POST-ORDER: Left\u2192Right\u2192Root \u2192 used to delete a tree or evaluate expressions. OCR tests all three."
+    }), /*#__PURE__*/React.createElement(SH, {
+      t: "Binary Search Tree \u2014 Search Algorithm (2023 P2 Q1a(iv))",
+      c: c
+    }), /*#__PURE__*/React.createElement(MSQ, {
+      year: "2023 P2",
+      paper: "Q1(a)(iv)",
+      marks: "4 marks",
+      c: c,
+      q: "Describe the algorithm for searching a binary search tree.",
+      points: ["Check if the ROOT NODE equals the search value → if yes, return/report FOUND", "If search value is LESS than root node → take/traverse the LEFT subtree", "If search value is GREATER than root node → take/traverse the RIGHT subtree", "Repeat process with the subtree until search value is found OR no more branches can be traversed (value not found)"],
+      accept: "Pseudocode implementation as equivalent; 'compare to current node' for root node",
+      tip: "BST search is O(log n) average case (balanced tree) but O(n) worst case (degenerate/unbalanced tree that has become a linked list). This links to the Big O question type \u2014 a balanced BST is preferred, which is why AVL trees and Red-Black trees exist (though these are beyond H446 spec)."
+    }), /*#__PURE__*/React.createElement(SH, {
+      t: "Dijkstra's Shortest Path \u2014 Step by Step (2023 P2 Q1b)",
+      c: c
+    }), /*#__PURE__*/React.createElement(MSQ, {
+      year: "2023 P2",
+      paper: "Q1(b)",
+      marks: "6 marks",
+      c: c,
+      q: "Apply Dijkstra's shortest path algorithm to find the shortest path from A to G.",
+      points: ["Start at source node, set its distance to 0; all other nodes = infinity", "Visit unvisited node with smallest tentative distance", "For each neighbour: calculate distance via current node; if less than stored distance → UPDATE it and record previous node", "Mark current node as visited → never revisit", "Repeat until destination node is reached", "Trace back using 'previous node' records to reconstruct the path"],
+      accept: "Table showing correct progressive updates; final path and distance both correct for 2 marks",
+      tip: "When applying Dijkstra's: show ALL working in a table. OCR awards marks for each SECTION of correct working, not just the final answer. If you get G wrong because an earlier node was wrong, ECF (error carried forward) may still award marks for correct subsequent steps."
+    }), /*#__PURE__*/React.createElement(SH, {
+      t: "Linked List \u2014 Adding a Node (2023 P2 Q3d)",
+      c: c
+    }), /*#__PURE__*/React.createElement(MSQ, {
+      year: "2023 P2",
+      paper: "Q3(d)",
+      marks: "4 marks",
+      c: c,
+      q: "Describe how to add a new data item to the END (append) of a linked list.",
+      points: ["Check space available: verify freeListPointer is not Null", "Insert new data item at the index indicated by freeListPointer", "Traverse the list to find the LAST node (the node whose pointer is Null)", "Update the pointer of the last node to point to freeListPointer (linking new node in)", "Update freeListPointer to the next free space (follow the new node's old pointer)", "Set the new node's pointer to Null (it is now the end of the list)"],
+      accept: "Either append (end) or prepend (start) method described fully; table-based examples used",
+      tip: "Linked list operations always require updating AT LEAST TWO pointers. For append: last node's pointer + freeListPointer both update. For prepend: new node's pointer + headPointer both update. Missing one pointer update = incomplete answer."
+    }));
+  },
+  algo: function algo(c) {
+    return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(IB, {
+      c: c
+    }, /*#__PURE__*/React.createElement("b", null, "Algorithms and Complexity:"), " Sorting, searching, Big O, recursion, decomposition, abstraction. Paper 2 is almost entirely about algorithms and programming."), /*#__PURE__*/React.createElement(SH, {
+      t: "Sorting Algorithms \u2014 Key Properties",
+      c: c
+    }), /*#__PURE__*/React.createElement(Table, {
+      c: c,
+      headers: ["Algorithm", "Time (best)", "Time (worst)", "Space", "Key property"],
+      rows: [["Bubble sort", "O(n)", "O(n²)", "O(1)", "Simple; stable; efficient for nearly-sorted data"], ["Insertion sort", "O(n)", "O(n²)", "O(1)", "Good for small/nearly sorted; stable"], ["Merge sort", "O(n log n)", "O(n log n)", "O(n)", "Divide and conquer; stable; consistent time"], ["Quick sort", "O(n log n)", "O(n²)", "O(log n)", "Often fastest in practice; unstable; pivot choice matters"], ["Binary search (not sort)", "O(1)", "O(log n)", "O(1)", "REQUIRES SORTED ARRAY/LIST — precondition"], ["Linear search", "O(1)", "O(n)", "O(1)", "No precondition required; works on unsorted data"]]
+    }), /*#__PURE__*/React.createElement(SH, {
+      t: "Merge Sort vs Bubble Sort \u2014 Advantages/Disadvantages (2023 P2 Q7c(ii))",
+      c: c
+    }), /*#__PURE__*/React.createElement(MSQ, {
+      year: "2023 P2",
+      paper: "Q7(c)(ii)",
+      marks: "2 marks",
+      c: c,
+      q: "Give ONE advantage and ONE disadvantage of merge sort over bubble sort.",
+      points: ["ADVANTAGE: More efficient time complexity for large data sets / fewer steps — O(n log n) vs O(n²) / can apply concurrent processing", "DISADVANTAGE: More difficult to implement / needs more complex code / worse space complexity O(n) vs O(1) (uses more memory)"],
+      accept: "'Always O(n log n) whereas best case for bubble sort is O(n)' as additional advantage/disadvantage context",
+      reject: "'Merge sort is always faster' (for small n, bubble sort can be faster); 'merge sort uses less memory' (WRONG \u2014 it uses MORE memory)",
+      tip: "OCR mark scheme specifically notes: 'Merge sort is always O(n log n) whereas the BEST CASE for bubble sort is O(n).' This is actually a DISADVANTAGE of merge sort for nearly-sorted data where bubble sort might be faster. Be careful about context."
+    }), /*#__PURE__*/React.createElement(SH, {
+      t: "Recursion \u2014 Features and Tracing (2023 P2 Q5)",
+      c: c
+    }), /*#__PURE__*/React.createElement(MSQ, {
+      year: "2023 P2",
+      paper: "Q5(a)",
+      marks: "3 marks",
+      c: c,
+      q: "State THREE features of a recursive algorithm, using the code as context.",
+      points: ["The function CALLS ITSELF (self-referential call — e.g. line 05/07 in the given code)", "Each recursive call creates a NEW COPY of local variables, pushed onto the call stack", "There is a BASE CASE / stopping condition that prevents infinite recursion (e.g. condition in line 02)"],
+      accept: "'There may be more than one base case'; example lines from code used as evidence",
+      reject: "'The function stops eventually' without mentioning base case specifically; 'uses a stack' without explaining why",
+      tip: "Recursion vs iteration: recursion is more elegant/readable for naturally recursive problems (trees, fractals, factorial). Iteration uses less memory (no call stack overhead). Recursive functions risk stack overflow if base case is missing or recursion is too deep. OCR tests tracing recursion \u2014 show each function call and its return value in a table."
+    }), /*#__PURE__*/React.createElement(SH, {
+      t: "Big O \u2014 Extended Question Answer Structure (2023 P2 Q7a)",
+      c: c
+    }), /*#__PURE__*/React.createElement(MSQ, {
+      year: "2023 P2",
+      paper: "Q7(a)",
+      marks: "9 marks (Band 3)",
+      c: c,
+      q: "Explain Big O notation and evaluate which of three algorithms is most suitable for large datasets.",
+      context: "Given: Algorithm 1 = O(n\xB2) time, O(n) space; Algorithm 2 = O(2\u207F) time, O(1) space; Algorithm 3 = O(log n) time, O(n) space",
+      points: ["AO1: Big O measures number of steps AND memory usage change as data amount INCREASES", "AO1: O(1)=constant, O(log n)=logarithmic (slowest growth), O(n)=linear, O(n log n)=linearithmic, O(n²)=quadratic, O(2ⁿ)=exponential", "AO2: Algorithm 1 — time increases as data grows (n²); space also increases — NOT efficient in memory", "AO2: Algorithm 2 — time increases SIGNIFICANTLY (exponential) — NOT time efficient; space constant", "AO2: Algorithm 3 — time increases LOGARITHMICALLY (slowest growth); space increases linearly", "AO3: With unknown/large n: exponential is least suitable (could be unmanageable); O(1) most ideal; Algorithm 3 most suitable — logarithmic time means manageable even for 2 billion items"],
+      tip: "Structure the answer: (1) Define Big O \u2014 must mention both TIME and SPACE complexity. (2) Analyse each algorithm against the context. (3) Evaluate \u2014 give a specific recommendation with justification. For 9 marks: aim for 3 points in each AO category."
+    }), /*#__PURE__*/React.createElement(SH, {
+      t: "Decomposition and Abstraction (2023 P2 Q9a, Q2)",
+      c: c
+    }), /*#__PURE__*/React.createElement(MSQ, {
+      year: "2023 P2",
+      paper: "Q2 / Q9(a)",
+      marks: "9 marks combined",
+      c: c,
+      q: "Explain decomposition and abstraction as computational thinking methods.",
+      points: ["DECOMPOSITION: splitting a problem down into SUBPROBLEMS that can be solved INDEPENDENTLY", "Application: e.g. scheduling system → input requirements, generate routes, evaluate routes, output schedule", "Benefit of decomposition: allows parallel development; each sub-problem is more manageable; reduces complexity", "ABSTRACTION: removal of unnecessary detail to allow programmers to focus on CORE ASPECTS", "Abstraction by generalisation: identifying patterns; reusing code; reducing repetition", "Application: e.g. treasure objects replaced with text labels (no images needed for logic)"],
+      accept: "'Problem recognition' as a third computational thinking method (identifying WHAT the problem is)",
+      tip: "Abstraction has two forms tested: (1) Abstraction by simplification \u2014 removing detail. (2) Abstraction by generalisation \u2014 identifying common patterns to write reusable code. Both appear in OCR questions. Make sure to distinguish them and give different examples for each."
+    }));
+  },
+  prog: function prog(c) {
+    return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(IB, {
+      c: c
+    }, /*#__PURE__*/React.createElement("b", null, "Programming Concepts:"), " Variables, data types, loops, conditionals, functions, file handling, exception handling, recursion. Code writing and tracing both tested heavily."), /*#__PURE__*/React.createElement(SH, {
+      t: "OCR Pseudocode Reference \u2014 Exact Syntax",
+      c: c
+    }), /*#__PURE__*/React.createElement("div", {
+      style: {
+        background: "rgba(52,211,153,0.06)",
+        border: "1px solid rgba(52,211,153,0.2)",
+        borderRadius: 8,
+        padding: "14px 16px",
+        marginBottom: 14
+      }
+    }, /*#__PURE__*/React.createElement("div", {
+      style: {
+        color: "#34d399",
+        fontWeight: 700,
+        fontSize: "0.85em",
+        marginBottom: 10
+      }
+    }, "OCR Pseudocode (H446 Exam Reference Language)"), /*#__PURE__*/React.createElement("pre", {
+      style: {
+        background: "rgba(0,0,0,0.3)",
+        borderRadius: 6,
+        padding: "12px",
+        fontSize: "0.8em",
+        color: "#86efac",
+        fontFamily: "'Courier New',monospace",
+        overflowX: "auto",
+        lineHeight: 1.8
+      }
+    }, "// Variables\nx = 5\nname = \"Alice\"\n\n// Input/Output  \nx = input(\"Enter value:\")\nprint(x)\n\n// Selection\nif x > 5 then\n   print(\"big\")\nelseif x == 5 then\n   print(\"five\")\nelse\n   print(\"small\")\nendif\n\n// Count-controlled loop\nfor i = 0 to 9\n   print(i)\nnext i\n\n// Condition-controlled loops\nwhile x != 0\n   x = x - 1\nendwhile\n\ndo\n   x = input(\"Enter: \")\nuntil x == \"q\"\n\n// Functions/Procedures\nfunction square(n)\n   return n * n\nendfunction\n\nprocedure greet(name)\n   print(\"Hello \" + name)\nendprocedure\n\n// Arrays\nnums = [1, 2, 3, 4, 5]\nnums[0] = 10    // 0-indexed\nlength = len(nums)\n\n// String operations  \nstr.length   str.substring(start, length)\nstr.upper    str.lower    str.split(\",\")\nASC(\"A\") = 65    CHR(65) = \"A\"\n\n// Operators\nMOD (remainder)   DIV (integer division)\n== (equals)   != (not equal)")), /*#__PURE__*/React.createElement(SH, {
+      t: "Subprograms \u2014 Why Use Functions/Procedures (2023 P2 Q4c)",
+      c: c
+    }), /*#__PURE__*/React.createElement(MSQ, {
+      year: "2023 P2",
+      paper: "Q4(c)",
+      marks: "2 marks",
+      c: c,
+      q: "Give TWO benefits of using subprograms (functions/procedures).",
+      points: ["One piece of code can be used MANY TIMES / in multiple places — reduces repeated code / more efficient", "No need to write the same code multiple times → less time to design/code", "Easier ERROR DETECTION — fix once and it corrects everywhere / less likely to introduce errors", "Easier to MAINTAIN the program — change the function in one place updates all uses", "Makes code more READABLE and MODULAR — each function has a clear purpose"],
+      accept: "Any 2 from the list; 'DRY principle' (Don't Repeat Yourself) as equivalent",
+      tip: "OCR consistently tests benefits of modular programming. The three most awarded answers: (1) reusability, (2) easier debugging/maintenance, (3) improved readability/collaboration. Always qualify \u2014 don't just say 'easier to debug'; say WHY: 'fix the error once in the function and it's fixed everywhere it's called.'"
+    }), /*#__PURE__*/React.createElement(SH, {
+      t: "Writing Pseudocode \u2014 Base Conversion Example (2023 P2 Q6)",
+      c: c
+    }), /*#__PURE__*/React.createElement(MSQ, {
+      year: "2023 P2",
+      paper: "Q6",
+      marks: "6 marks",
+      c: c,
+      q: "Write an algorithm in pseudocode that converts a denary number to octal (base 8).",
+      code: "number = input(\"Enter a number\")\nendResult = \"\"\nwhile number != 0\n   remainder = number MOD 8\n   number = number DIV 8\n   endResult = str(remainder) + str(endResult)\nendwhile\nprint endResult",
+      points: ["Take number as INPUT", "Calculate REMAINDER after division by 8 (using MOD)", "Calculate INTEGER after division by 8 (using DIV)", "Correct LOOP until 0 is reached", "CONCATENATING each remainder (either prepend each time, or append and reverse at end)", "Outputting the CORRECT RESULT"],
+      accept: "Reversing the string before output as an alternative; Python/Java syntax accepted; array-based approach",
+      reject: "Using / (division) instead of DIV (integer division) \u2014 must use integer division; not outputting \u2014 final mark withheld",
+      tip: "Algorithm questions: the final mark point (outputting correct result) can ONLY be awarded if the algorithm would actually produce a correct output. Common errors: wrong direction of concatenation (gives digits in reverse), using regular division instead of integer division, off-by-one in loop condition."
+    }));
+  },
+  oop: function oop(c) {
+    return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(IB, {
+      c: c
+    }, /*#__PURE__*/React.createElement("b", null, "Object-Oriented Programming:"), " Classes, objects, encapsulation, inheritance, polymorphism, overriding, constructors. OOP coding questions appear in Section B of Paper 2 (15+ marks)."), /*#__PURE__*/React.createElement(SH, {
+      t: "OOP Key Definitions",
+      c: c
+    }), /*#__PURE__*/React.createElement("div", {
+      style: {
+        background: "rgba(103,232,249,0.06)",
+        border: "1px solid rgba(103,232,249,0.2)",
+        borderRadius: 8,
+        padding: "14px 16px",
+        marginBottom: 14
+      }
+    }, [["CLASS", "A blueprint/template for creating objects. Defines ATTRIBUTES (data) and METHODS (behaviours)"], ["OBJECT", "An INSTANCE of a class. Created from the class blueprint using a constructor"], ["ENCAPSULATION", "Hiding internal data (making attributes PRIVATE) and providing controlled access via PUBLIC methods (getters/setters). Protects data integrity"], ["INHERITANCE", "A subclass INHERITS attributes and methods from a superclass. Promotes code reuse. 'IS-A' relationship"], ["POLYMORPHISM", "The same method name can behave differently in different classes. Achieved through method OVERRIDING in subclasses"], ["OVERRIDING", "A subclass provides its own implementation of a method that already exists in the superclass"], ["ABSTRACTION", "Hiding implementation details; exposing only what is necessary through a public interface"], ["CONSTRUCTOR", "A special method called when an object is INSTANTIATED. Initialises the object's attributes"]].map(function (_ref8, i) {
+      var _ref9 = _slicedToArray(_ref8, 2),
+        term = _ref9[0],
+        def = _ref9[1];
+      return /*#__PURE__*/React.createElement("div", {
+        key: i,
+        style: {
+          display: "flex",
+          gap: 10,
+          marginBottom: 7,
+          alignItems: "flex-start"
+        }
+      }, /*#__PURE__*/React.createElement("span", {
+        style: {
+          background: "rgba(103,232,249,0.15)",
+          color: "#67e8f9",
+          padding: "2px 8px",
+          borderRadius: 4,
+          fontSize: "0.74em",
+          fontWeight: 700,
+          flexShrink: 0,
+          minWidth: 120,
+          textAlign: "center"
+        }
+      }, term), /*#__PURE__*/React.createElement("span", {
+        style: {
+          color: "#cbd5e1",
+          fontSize: "0.82em",
+          lineHeight: 1.6
+        }
+      }, def));
+    })), /*#__PURE__*/React.createElement(SH, {
+      t: "Writing a Class \u2014 Video Example (2022 P1 Q2g)",
+      c: c
+    }), /*#__PURE__*/React.createElement(MSQ, {
+      year: "2022 P1",
+      paper: "Q2(g)",
+      marks: "7 marks",
+      c: c,
+      q: "Write a class definition for Video with private attributes: name, views, starRating. Constructor takes only name parameter; views initialised to 0, starRating to 3.",
+      code: "class Video\n   private name\n   private views\n   private starRating\n   \n   public procedure new(newName)\n      name = newName\n      views = 0\n      starRating = 3\n   endprocedure\n   \nendclass",
+      points: ["Class definition with correct identifier (Video)", "name, views, starRating attributes ALL defined as PRIVATE", "Constructor method definition INSIDE the class", "Constructor accepts ONLY ONE parameter (for name)", "Name attribute set to the parameter passed in", "views set to 0 (either in constructor or at declaration)", "starRating set to 3"],
+      accept: "Python: __name for private, __init__ for constructor, self parameter; 'endprocedure' or 'end procedure'",
+      reject: "Constructor with 3 parameters (question says only name parameter); public attributes when private required; empty brackets in class definition",
+      tip: "7 marks = 7 distinct mark points. To guarantee all 7: private keyword for ALL attributes, constructor with exactly 1 parameter, all 3 attributes correctly initialised. Python note: use self.name = newName; use double underscore __ for private: self.__name"
+    }), /*#__PURE__*/React.createElement(SH, {
+      t: "Writing a Getter Method (2022 P1 Q2g(ii))",
+      c: c
+    }), /*#__PURE__*/React.createElement(MSQ, {
+      year: "2022 P1",
+      paper: "Q2(g)(ii)",
+      marks: "2 marks",
+      c: c,
+      q: "Write a method to allow the starRating to be read (getter method).",
+      code: "public function getStarRating()\n   return starRating\nendfunction",
+      points: ["Method definition that is PUBLIC (getter methods must be public to be accessible)", "Returns the starRating attribute (correct attribute name from part (i))"],
+      accept: "'getLevel' or other sensible getter names; Python: def getStarRating(self): return self.__starRating",
+      tip: "Getter and setter methods are tested frequently. Getter = public function, returns attribute. Setter = public procedure, takes parameter, validates (optionally) and sets attribute. The attribute must have SAME NAME as defined in the constructor."
+    }), /*#__PURE__*/React.createElement(SH, {
+      t: "Treasure Class \u2014 Full OOP Example (2023 P2 Q9b)",
+      c: c
+    }), /*#__PURE__*/React.createElement(MSQ, {
+      year: "2023 P2",
+      paper: "Q9(b)(i)",
+      marks: "5 marks",
+      c: c,
+      q: "Write a Treasure class with private attributes: value (integer) and level (string). Constructor takes two parameters.",
+      code: "class Treasure\n   private value\n   private level\n   \n   public procedure new(valueP, levelP)\n      value = valueP\n      level = levelP\n   endprocedure\n   \nendclass",
+      points: ["class Treasure defined", "BOTH private attributes (value AND level) defined", "Constructor definition inside class — public", "Constructor takes EXACTLY TWO parameters", "Both parameters correctly assigned to the attributes"],
+      accept: "self/this keyword for Python/Java; parameter names can differ from attribute names; endclass optional",
+      reject: "Attributes not marked private (failing to use private keyword loses that mark); parameters in wrong order if types are wrong",
+      tip: "Python-specific: private attributes use double underscore: self.__value. The constructor is __init__(self, valueP, levelP). OCR says: 'Python answers must either use comments to indicate private attributes OR use the double underscore convention.' Marks still awarded if convention is consistent."
+    }));
+  },
+  theory: function theory(c) {
+    return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(IB, {
+      c: c
+    }, /*#__PURE__*/React.createElement("b", null, "Theory of Computation:"), " Turing machines, Mealy machines, finite state machines, regular expressions, BNF/EBNF, computability. These topics appear as 3-5 mark questions."), /*#__PURE__*/React.createElement(SH, {
+      t: "Finite State Machines \u2014 Key Terms",
+      c: c
+    }), /*#__PURE__*/React.createElement(MSQ, {
+      year: "Multi-year",
+      paper: "P1 pattern",
+      marks: "3-4 marks",
+      c: c,
+      q: "Describe what a finite state machine (FSM) is and how it is used.",
+      points: ["An FSM has a FINITE NUMBER OF STATES", "It can be in exactly ONE state at a time", "TRANSITIONS between states are triggered by INPUT symbols", "Has a DEFINED START STATE and one or more ACCEPTING/FINAL STATES", "An FSM ACCEPTS a string if, starting from the initial state, processing all symbols ends in an accepting state", "Used to model: simple pattern recognition, lexical analysis, protocol validation, traffic lights"],
+      accept: "'State transition diagram'; 'accepts/rejects strings'; 'deterministic FSM (DFSM) has exactly one transition per symbol per state'",
+      tip: "OCR may give you a state transition table or diagram and ask you to: (1) trace a specific input string, (2) write the accepted language as a regular expression, (3) draw the diagram from a description. For tracing: follow each symbol step by step, showing each state transition."
+    }), /*#__PURE__*/React.createElement(SH, {
+      t: "Regular Expressions \u2014 OCR Syntax",
+      c: c
+    }), /*#__PURE__*/React.createElement("div", {
+      style: {
+        background: "rgba(251,191,36,0.06)",
+        border: "1px solid rgba(251,191,36,0.2)",
+        borderRadius: 8,
+        padding: "14px 16px",
+        marginBottom: 14
+      }
+    }, /*#__PURE__*/React.createElement("div", {
+      style: {
+        color: "#fbbf24",
+        fontWeight: 700,
+        marginBottom: 8
+      }
+    }, "Regular Expression Syntax for OCR H446"), /*#__PURE__*/React.createElement(Table, {
+      c: c,
+      headers: ["Symbol", "Meaning", "Example", "Matches"],
+      rows: [["a|b", "OR — a or b", "a|b", "a or b"], ["a*", "Zero or more a", "ab*", "a, ab, abb, abbb..."], ["a+", "One or more a", "ab+", "ab, abb, abbb (NOT a alone)"], ["a?", "Zero or one a", "ab?", "a or ab"], ["(ab)", "Grouping", "(ab)*", "empty, ab, abab, ababab..."], ["[abc]", "Character class — any one of", "[abc]+", "Any combination of a, b, c"], ["[a-z]", "Range", "[a-z]+", "Any lowercase string"], [".", "Any single character", ".+", "Any non-empty string"]]
+    })), /*#__PURE__*/React.createElement(SH, {
+      t: "Turing Machines \u2014 What They Prove",
+      c: c
+    }), /*#__PURE__*/React.createElement(MSQ, {
+      year: "Multi-year",
+      paper: "P1/P3 pattern",
+      marks: "3-4 marks",
+      c: c,
+      q: "Explain the significance of the Turing machine to the theory of computation.",
+      points: ["A Turing machine is a theoretical model of computation — it defines what CAN be computed (computability)", "The Turing machine consists of: infinite tape, read/write head, state register, transition function", "The HALTING PROBLEM: it is IMPOSSIBLE to determine in general whether any arbitrary Turing machine will halt on a given input", "A problem is COMPUTABLE if a Turing machine can solve it in a finite number of steps", "UNIVERSAL TURING MACHINE: can simulate any other Turing machine — forms the basis of modern general-purpose computers"],
+      accept: "'Undecidable problems' as equivalent to halting problem; 'Church-Turing thesis'",
+      tip: "The halting problem is a NON-COMPUTABLE problem \u2014 it cannot be solved by any algorithm. This is proven by contradiction (Turing's proof). OCR tests: 'give an example of a non-computable problem' \u2192 the halting problem; 'give an example of an intractable problem' \u2192 Travelling Salesman Problem (TSP, O(n!))."
+    }), /*#__PURE__*/React.createElement(SH, {
+      t: "Mealy Machine vs FSM",
+      c: c
+    }), /*#__PURE__*/React.createElement(MSQ, {
+      year: "Multi-year",
+      paper: "P1 pattern",
+      marks: "2 marks",
+      c: c,
+      q: "State TWO differences between a Mealy machine and a Finite State Machine (FSM/Moore machine).",
+      points: ["A Mealy machine produces OUTPUT on TRANSITIONS; a Moore machine/standard FSM produces output in STATES", "Mealy machine output depends on BOTH current state AND input; Moore machine output depends only on state"],
+      accept: "'Moore machine' for FSM; 'output associated with edges vs nodes'",
+      tip: "Mealy machine: output written on the ARROWS (transitions). Moore machine: output written in the CIRCLES (states). Both have the same computational power."
+    }));
+  },
+  os: function os(c) {
+    return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(IB, {
+      c: c
+    }, /*#__PURE__*/React.createElement("b", null, "Operating Systems:"), " Memory management, paging, segmentation, virtual memory, process scheduling, OS types. 9-mark memory management questions appear every year in Paper 1."), /*#__PURE__*/React.createElement(SH, {
+      t: "Memory Management \u2014 The 9-Mark Question (2023 P1 Q1g)",
+      c: c
+    }), /*#__PURE__*/React.createElement(MSQ, {
+      year: "2023 P1",
+      paper: "Q1(g)",
+      marks: "9 marks (Band 3)",
+      c: c,
+      q: "Discuss the importance of memory management carried out by operating systems.",
+      context: "Must cover AO1 (knowledge), AO2 (application), AO3 (evaluation)",
+      points: ["AO1: Memory management ensures RAM is used EFFICIENTLY — removes unneeded data (garbage collection), allocates memory to applications", "AO1: PAGING uses fixed-size memory divisions; SEGMENTATION uses varying-size divisions. Paging is physical division; segmentation is logical division", "AO1: VIRTUAL MEMORY used when RAM is full — pages swapped to secondary storage (slower) and back when needed", "AO2: Without memory management: RAM fills with unneeded data; new applications cannot load; system crashes", "AO2: Paging → INTERNAL fragmentation (wasted space within pages); Segmentation → EXTERNAL fragmentation (gaps between segments)", "AO2: Security — applications can only access memory ALLOCATED to them (prevents malicious apps reading other apps' data)", "AO3: Virtual memory: RAM is expensive/limited; virtual memory allows larger programs than RAM capacity — BUT causes slowdown/DISK THRASHING if overused", "AO3: Paging vs segmentation trade-off: paging is more flexible (any free space used); segmentation matches program structure better but wastes space"],
+      tip: "For 9-mark questions: aim for 3 points per AO band. Band 3 requires 'thoroughly assessing the importance of memory management to an efficient and secure system' \u2014 must include the SECURITY aspect (memory protection between processes) to reach Band 3."
+    }), /*#__PURE__*/React.createElement(SH, {
+      t: "Paging vs Segmentation \u2014 Key Differences",
+      c: c
+    }), /*#__PURE__*/React.createElement(Table, {
+      c: c,
+      headers: ["Feature", "Paging", "Segmentation"],
+      rows: [["Division size", "Fixed size (pages = frames)", "Variable size (logical segments)"], ["Division basis", "Physical (arbitrary split)", "Logical (matches program structure)"], ["Fragmentation", "Internal (wasted space within a page)", "External (gaps between segments in RAM)"], ["Management", "Page table maps page→frame", "Segment table maps segment→base address"], ["Advantage", "Simple; any free memory can be used", "Matches program logic; easier to share segments"], ["Disadvantage", "Internal fragmentation; page table overhead", "External fragmentation; variable allocation is complex"]]
+    }), /*#__PURE__*/React.createElement(SH, {
+      t: "OS Types (2023 P1 Q1e)",
+      c: c
+    }), /*#__PURE__*/React.createElement(MSQ, {
+      year: "2023 P1",
+      paper: "Q1(e)(ii)",
+      marks: "6 marks (pairs)",
+      c: c,
+      q: "Describe THREE types of operating system (other than real-time OS).",
+      points: ["MULTI-TASKING: runs MULTIPLE PROGRAMS at the same time (gives illusion of simultaneous execution via time-slicing)", "MULTI-USER: allows MULTIPLE USERS simultaneously (NOT just multiple accounts — must be clear about concurrent access)", "DISTRIBUTED: allows MULTIPLE COMPUTERS to work together on a SINGLE TASK", "EMBEDDED: has a DEDICATED/LIMITED function; is read-only / cannot be easily changed; compiled into device hardware"],
+      accept: "Real-time as an additional type if not already given; batch OS for unattended processing",
+      reject: "'Runs on an embedded system' as the expansion of embedded OS \u2014 OCR mark scheme says this is NE (not enough); must say what it DOES (dedicated function, read-only)",
+      tip: "Each OS type requires BOTH the name AND a correct description. Pairs are marked together \u2014 type correct + description correct = 2 marks. Wrong type = no marks for that pair even if description is perfect."
+    }));
+  },
+  db: function db(c) {
+    return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(IB, {
+      c: c
+    }, /*#__PURE__*/React.createElement("b", null, "Databases and SQL:"), " Relational databases, normalisation, SQL (SELECT, WHERE, JOIN, GROUP BY), transactions, ACID properties. SQL with JOIN is tested in every Paper 1."), /*#__PURE__*/React.createElement(SH, {
+      t: "SQL \u2014 Complete Syntax Reference",
+      c: c
+    }), /*#__PURE__*/React.createElement("pre", {
+      style: {
+        background: "rgba(255,255,255,0.05)",
+        borderRadius: 8,
+        padding: "14px",
+        fontSize: "0.78em",
+        color: "#86efac",
+        fontFamily: "'Courier New',monospace",
+        overflowX: "auto",
+        marginBottom: 14,
+        lineHeight: 1.8
+      }
+    }, "-- Basic SELECT\nSELECT field1, field2\nFROM TableName\nWHERE condition\n\n-- Multiple tables with JOIN (OCR preferred method)\nSELECT Membership.Username, Membership.Firstname\nFROM Membership\nJOIN Package ON Membership.PackageType = Package.PackageType\nWHERE Adverts = true\n\n-- Alternative: WHERE clause join (also accepted)\nSELECT Username, Firstname\nFROM Membership, Package\nWHERE Membership.PackageType = Package.PackageType\nAND Adverts = true\n\n-- Aggregate functions\nSELECT COUNT(*), AVG(price), SUM(total), MAX(score), MIN(age)\nFROM Orders\nGROUP BY category\nHAVING COUNT(*) > 5\n\n-- Wildcard\nSELECT * FROM Students WHERE name LIKE 'A%'\n\n-- Order results\nSELECT * FROM Products ORDER BY price DESC"), /*#__PURE__*/React.createElement(SH, {
+      t: "SQL JOIN Question \u2014 The Critical Details (2022 P1 Q2b)",
+      c: c
+    }), /*#__PURE__*/React.createElement(MSQ, {
+      year: "2022 P1",
+      paper: "Q2(b)",
+      marks: "5 marks",
+      c: c,
+      q: "Write an SQL query to select Username and FirstName from the Membership table, for records where Adverts = true, joining with the Package table.",
+      code: "SELECT Username, Firstname\nFROM Membership\nJOIN Package ON Membership.PackageType = Package.PackageType\nWHERE Adverts = true",
+      points: ["SELECT with CORRECT field names (Username, Firstname — case sensitive as given)", "FROM Membership correctly specified", "Tables correctly JOINed using JOIN...ON keyword OR equivalent WHERE clause", "Field identifiers use TABLE PREFIX (Membership.PackageType, not just PackageType)", "WHERE clause correctly filters Adverts = true"],
+      accept: "INNER JOIN as equivalent to JOIN; WHERE clause method instead of JOIN",
+      reject: "Field/table names misspelled \u2014 'Spellings of all field names, table names and keywords must be accurate but only penalise once'; 'AND Adverts = true' needed if WHERE is used for join",
+      tip: "OCR is strict on SQL spelling. Key rule: 'spellings must be accurate but only penalised ONCE per error type.' So if you misspell 'Username' consistently throughout, you only lose 1 mark total for that error. Table prefixes (Membership.Username) are required when multiple tables used \u2014 otherwise ambiguity."
+    }), /*#__PURE__*/React.createElement(SH, {
+      t: "ACID Properties \u2014 Transactions (2022 P1 Q2d)",
+      c: c
+    }), /*#__PURE__*/React.createElement(MSQ, {
+      year: "2022 P1",
+      paper: "Q2(d)",
+      marks: "3 marks",
+      c: c,
+      q: "Explain the ACID properties of database transactions.",
+      points: ["ATOMICITY: all operations in a transaction succeed or ALL are rolled back — 'all or nothing'", "CONSISTENCY: a transaction brings the database from one VALID STATE to another — no rules are violated", "ISOLATION: concurrent transactions execute as if they were SEQUENTIAL — one cannot interfere with another; record locking used", "DURABILITY: once a transaction is COMMITTED, it persists even after system failure — stored in secondary storage"],
+      accept: "'Record locking' for isolation; 'commit/rollback' for atomicity; 'secondary storage' for durability",
+      tip: "Most commonly tested: DURABILITY ('committed data not lost in power failure') and ISOLATION ('record locking prevents dirty reads/lost updates'). Deadlock occurs when two transactions each wait for the other to release a lock \u2014 can cause system to hang."
+    }), /*#__PURE__*/React.createElement(SH, {
+      t: "Database Normalisation \u2014 Forms",
+      c: c
+    }), /*#__PURE__*/React.createElement(Table, {
+      c: c,
+      headers: ["Normal Form", "Rule", "What it removes"],
+      rows: [["1NF (First)", "No repeating groups; each attribute is atomic", "Repeating columns; multi-valued attributes"], ["2NF (Second)", "Must be in 1NF + no PARTIAL DEPENDENCIES (all non-key attributes fully depend on entire primary key)", "Partial dependencies (matters for composite keys)"], ["3NF (Third)", "Must be in 2NF + no TRANSITIVE DEPENDENCIES (non-key attributes depend only on the primary key, not on other non-key attributes)", "Transitive dependencies"]]
+    }), /*#__PURE__*/React.createElement("div", {
+      style: {
+        background: "rgba(251,191,36,0.06)",
+        border: "1px solid rgba(251,191,36,0.15)",
+        borderRadius: 6,
+        padding: "8px 12px",
+        fontSize: "0.8em",
+        color: "#fde68a",
+        marginBottom: 14
+      }
+    }, "\uD83D\uDCA1 Foreign key: a field in one table that is the PRIMARY KEY of another table. Creates a relationship between tables. Must be correctly identified with table name. OCR: 'foreign key must be spelled correctly' \u2014 marks withheld for misspelling."));
+  },
+  legal: function legal(c) {
+    return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(IB, {
+      c: c
+    }, /*#__PURE__*/React.createElement("b", null, "Legal, Ethical, Social and Cultural Issues:"), " Copyright, data protection, Computer Misuse Act, ethical frameworks, social impact of technology. These topics appear as 2-4 mark questions scattered throughout both papers."), /*#__PURE__*/React.createElement(SH, {
+      t: "Key Legislation Summary",
+      c: c
+    }), /*#__PURE__*/React.createElement(Table, {
+      c: c,
+      headers: ["Act", "What it covers", "Key provision"],
+      rows: [["Computer Misuse Act 1990 (amended 2006)", "Unauthorised access to computers", "Offences: (1) basic unauthorised access; (2) access with intent to commit further offences; (3) unauthorised modification of computer material"], ["Data Protection Act 2018 / UK GDPR", "Personal data storage and processing", "Data must be: accurate, up-to-date, only kept as long as necessary, stored securely, used for stated purpose only"], ["Copyright, Designs and Patents Act 1988", "Intellectual property protection", "Illegal to copy/distribute software without permission; copyright automatic on creation; licences grant use rights"], ["Regulation of Investigatory Powers Act 2000", "Surveillance and interception", "Government can monitor communications under warrant; ISPs must retain data"], ["Freedom of Information Act 2000", "Access to public sector data", "Right to request information held by public bodies"]]
+    }), /*#__PURE__*/React.createElement(SH, {
+      t: "Open Source vs Proprietary Software (2023 P1 Q1a(iii))",
+      c: c
+    }), /*#__PURE__*/React.createElement(MSQ, {
+      year: "2023 P1",
+      paper: "Q1(a)(iii)",
+      marks: "3 marks",
+      c: c,
+      q: "Give THREE disadvantages of proprietary software compared to open source.",
+      points: ["No access to source code — cannot examine how it works", "Cannot modify/improve software to meet specific business needs", "Cannot fix bugs yourself — dependent on vendor", "Usually has a cost to purchase licences / ongoing licence fees", "Licence conditions may restrict use (number of users, commercial use, copying)"],
+      accept: "Any 3 from the list",
+      reject: "Reverse (describing open source advantages as if they are proprietary advantages); 'source code is hidden' without stating the consequence",
+      tip: "OCR mark scheme says 'Do not award a reverse of the mark point by describing open source.' This means: writing 'open source has source code available' as a disadvantage of proprietary gets 0. Must frame it as a disadvantage OF PROPRIETARY specifically."
+    }), /*#__PURE__*/React.createElement(SH, {
+      t: "Ethical Implications of AI/Machine Learning (2022 P1 Q4)",
+      c: c
+    }), /*#__PURE__*/React.createElement(MSQ, {
+      year: "2022 P1",
+      paper: "Q4",
+      marks: "9 marks (Band 3)",
+      c: c,
+      q: "Discuss the implications of AI and machine learning, including inherited biases.",
+      context: "Must cover: what AI/ML is (AO1), how biases arise (AO2), ethical evaluation (AO3)",
+      points: ["AO1: AI = systems performing tasks requiring human intelligence; programmed rules", "AO1: Machine learning = system LEARNS from training data (not explicitly programmed); improves with experience", "AO2: Biases inherited from training data → if training data reflects historical discrimination, ML amplifies it", "AO2: Example: facial recognition less accurate for darker skin tones if trained mostly on lighter-skinned images", "AO3: Ethical concerns: algorithmic bias can cause discrimination in hiring, lending, criminal justice", "AO3: Solutions: diverse/representative training data; human oversight; transparency/explainability; regulation", "AO3: Benefits of AI: medical diagnosis, productivity, accessibility tools — must balance against harms"],
+      tip: "For 9-mark ethics questions: must include BOTH positive AND negative impacts for Band 3. Then evaluate by weighing them against each other and reaching a SUPPORTED CONCLUSION. 'AI should be regulated because...' with specific reasoning scores higher than listing facts."
+    }), /*#__PURE__*/React.createElement(SH, {
+      t: "Lossy vs Lossless Compression (2022 P1 Q2f)",
+      c: c
+    }), /*#__PURE__*/React.createElement(MSQ, {
+      year: "2022 P1",
+      paper: "Q2(f)",
+      marks: "5 marks",
+      c: c,
+      q: "Explain the difference between lossy and lossless compression and how each affects streaming video.",
+      points: ["Lossy PERMANENTLY REMOVES data — original file CANNOT be fully recreated from compressed file", "Lossless REWRITES data in more efficient format — CAN recreate original file exactly", "Lossless: keeps original quality; larger file size; video buffers more", "Lossy: reduces quality (may be visible at high compression); smaller file size; video buffers less / starts faster", "Lossy: compression ratio can be ADJUSTED based on available bandwidth — lower bandwidth → more compression → lower quality"],
+      accept: "'No data is permanently lost' for lossless; 'faster to start streaming' for lossy benefit",
+      reject: "'Lossy is faster to download' \u2014 scenario is streaming, not download; must say 'starts sooner' or 'buffers less'",
+      tip: "OCR mark scheme note: 'Do not allow answers relating to speed of download unless clearly referring to the video starting or reduction in buffering \u2014 scenario is video being STREAMED, not downloaded.' Always read the scenario carefully."
+    }));
+  }
+};
+function App() {
+  var _content$active;
+  var _useState = useState("tips"),
+    _useState2 = _slicedToArray(_useState, 2),
+    active = _useState2[0],
+    setActive = _useState2[1];
+  var topic = topics.find(function (t) {
+    return t.id === active;
+  });
+  return /*#__PURE__*/React.createElement("div", {
+    style: {
+      minHeight: "100vh",
+      background: "#0b0f18",
+      color: "#e2e8f0",
+      fontFamily: "Georgia,'Times New Roman',serif"
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      background: "linear-gradient(135deg,#0f172a 0%,#0a0a1a 100%)",
+      borderBottom: "1px solid rgba(255,255,255,0.08)",
+      padding: "18px 22px 14px"
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: "0.7em",
+      color: "#64748b",
+      letterSpacing: "0.15em",
+      textTransform: "uppercase",
+      marginBottom: 4
+    }
+  }, "OCR A-Level Computer Science H446 \u2014 2018 to 2023"), /*#__PURE__*/React.createElement("h1", {
+    style: {
+      margin: 0,
+      fontSize: "1.5em",
+      fontWeight: 700,
+      color: "#f8fafc"
+    }
+  }, "Computer Science Mark Scheme Answer Bank"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      color: "#94a3b8",
+      fontSize: "0.8em",
+      marginTop: 4
+    }
+  }, "Papers 01 & 02 \xB7 Exact OCR language \xB7 Pseudocode models \xB7 Extended question structures")), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      overflowX: "auto",
+      borderBottom: "1px solid rgba(255,255,255,0.08)",
+      background: "#0d1117",
+      scrollbarWidth: "none"
+    }
+  }, topics.map(function (t) {
+    return /*#__PURE__*/React.createElement("button", {
+      key: t.id,
+      onClick: function onClick() {
+        return setActive(t.id);
+      },
+      style: {
+        background: active === t.id ? t.dark : "transparent",
+        border: "none",
+        borderBottom: active === t.id ? "2px solid ".concat(t.color) : "2px solid transparent",
+        color: active === t.id ? t.color : "#4b5563",
+        padding: "10px 12px",
+        cursor: "pointer",
+        fontFamily: "Georgia,serif",
+        fontSize: "0.73em",
+        fontWeight: active === t.id ? 700 : 500,
+        whiteSpace: "nowrap",
+        transition: "all 0.15s"
+      }
+    }, t.emoji, " ", t.label);
+  })), /*#__PURE__*/React.createElement("div", {
+    style: {
+      maxWidth: 920,
+      margin: "0 auto",
+      padding: "22px 18px 80px"
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      alignItems: "center",
+      gap: 10,
+      marginBottom: 20
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      width: 4,
+      height: 28,
+      background: topic.color,
+      borderRadius: 2
+    }
+  }), /*#__PURE__*/React.createElement("h2", {
+    style: {
+      margin: 0,
+      fontSize: "1.25em",
+      fontWeight: 700,
+      color: "#f8fafc"
+    }
+  }, topic.emoji, " ", topic.label)), (_content$active = content[active]) === null || _content$active === void 0 ? void 0 : _content$active.call(content, topic.color)), /*#__PURE__*/React.createElement("div", {
+    style: {
+      borderTop: "1px solid rgba(255,255,255,0.07)",
+      padding: "12px 22px",
+      background: "#0d1117",
+      fontSize: "0.74em",
+      color: "#475569",
+      display: "flex",
+      gap: 14,
+      flexWrap: "wrap"
+    }
+  }, /*#__PURE__*/React.createElement("span", null, "Sources: OCR Mark Schemes H446/01, H446/02 \u2014 June 2018\u20132023 (official OCR PDFs)"), /*#__PURE__*/React.createElement("span", null, "\u2022"), /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: "#22c55e"
+    }
+  }, "\u2713 All language from official OCR mark scheme PDFs")));
+}
+
+    ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(App));
+  </script>
+</body>
+</html>
